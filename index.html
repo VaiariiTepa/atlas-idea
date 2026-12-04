@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Atlas des idées, un catalogue d’opportunités pour la Polynésie française.">
+  <meta name="theme-color" content="#eff7f5">
+  <title>Atlas des idées · IDÉE-LAB</title>
+  <link rel="icon" href="assets/atlas.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script type="module" src="assets/app.mjs"></script>
+</head>
+<body>
+  <a href="#contenu" class="skip">Aller au contenu</a>
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="brand" href="#" aria-label="Atlas des idées, accueil"><span class="brand-mark" aria-hidden="true">✦</span><span>Atlas des idées<small>IDÉE-LAB</small></span></a>
+      <nav aria-label="Navigation principale">
+        <a href="#catalogue">Catalogue</a><a href="#atelier">Atelier</a><a href="#methode">Méthode</a>
+      </nav>
+      <div class="header-actions">
+        <button id="theme-button" class="icon-button" type="button" aria-label="Activer le thème sombre"></button>
+        <button id="saved-button" class="saved-button" type="button" aria-label="Mes idées" aria-pressed="false"><span data-icon="bookmark"></span><span class="saved-text">Mes idées</span><span id="saved-count" class="saved-count">0</span></button>
+      </div>
+    </div>
+  </header>
+  <main class="frame" id="contenu">
+    <section id="home-view" aria-labelledby="home-title">
+      <div class="hero">
+        <img src="assets/lagon.webp" alt="" width="1440" height="960" fetchpriority="high">
+        <div class="hero-content">
+          <p class="overline hero-label"><span aria-hidden="true">✦</span> Le catalogue d’idées du Fenua</p>
+          <h1 id="home-title">Des idées<br>pour nos îles.</h1>
+          <p class="hero-intro">Des pistes pour améliorer le quotidien en Polynésie française. Explorez-les selon ce que vous voulez faire.</p>
+          <a class="button button-lime" href="#catalogue">Explorer les idées</a>
+        </div>
+        <p class="hero-credit">Atoll polynésien · illustration</p>
+      </div>
+      <section class="profile-panel" aria-labelledby="profiles-label">
+        <div class="profile-heading"><h2 id="profiles-label">Que souhaitez-vous faire ?</h2><span>Le profil adapte la lecture des fiches.</span></div>
+        <div class="profiles" id="home-profiles" role="group" aria-labelledby="profiles-label"></div>
+      </section>
+      <section id="catalogue" class="catalogue" aria-labelledby="catalogue-title" tabindex="-1">
+        <div class="section-heading">
+          <div><p class="overline">Le portefeuille</p><h2 id="catalogue-title">Explorer le catalogue</h2></div>
+          <p>Des services, des équipements et des projets collectifs à faire mûrir.</p>
+        </div>
+        <form id="filters" class="filters" role="search" aria-label="Filtrer les idées">
+          <label class="search-label" for="search"><span>Rechercher</span><span class="search-wrap"><span data-icon="search"></span><input id="search" type="search" placeholder="Une idée, un lieu, un acteur…"></span></label>
+          <label for="domain"><span>Thème</span><select id="domain"><option value="">Tous les thèmes</option></select></label>
+          <label for="territory"><span>Territoire</span><select id="territory"><option value="">Tous les territoires</option></select></label>
+          <label for="form-type"><span>Type</span><select id="form-type"><option value="">Tous les types</option></select></label>
+          <label for="stage"><span>Maturité</span><select id="stage"><option value="">Tous les stades</option></select></label>
+        </form>
+        <div class="result-bar"><p id="result-count" role="status"></p><button id="reset-button" class="text-button" type="button" hidden>Effacer les filtres</button></div>
+        <div id="catalogue-grid" class="catalogue-grid"></div>
+        <p id="load-error" class="message" role="alert" hidden>Le catalogue n’a pas pu être chargé. Rechargez la page pour réessayer.</p>
+        <div class="more-wrap"><button id="more-button" type="button" class="button button-outline" hidden>Afficher plus d’idées</button></div>
+      </section>
+    </section>
+
+    <section id="idea-view" class="inside" hidden></section>
+
+    <section id="atelier-view" class="inside" hidden>
+      <a href="#catalogue" class="back-link">Retour au catalogue</a>
+      <header class="inside-header"><p class="overline">Atelier d’exploration</p><h1 tabindex="-1">Partir d’un besoin.</h1><p>Décrivez une situation concrète. L’atelier propose quatre angles à discuter avec les personnes concernées, puis prépare un canevas à télécharger.</p></header>
+      <form id="atelier-form" class="workshop-form">
+        <label for="need">Quel besoin avez-vous observé ?<textarea required maxlength="500" rows="4" id="need" name="besoin" placeholder="Ex. L’accès aux outils de bricolage est difficile pour les habitants qui se déplacent peu."></textarea></label>
+        <div class="form-row">
+          <label for="place">Où ?<input required maxlength="100" id="place" name="territoire" placeholder="Un quartier, une île, plusieurs communes…"></label>
+          <label for="actors">Avec qui ?<input required maxlength="160" id="actors" name="acteurs" placeholder="Les personnes concernées et les partenaires possibles"></label>
+        </div>
+        <label for="atelier-theme">Thème <span class="optional">(facultatif)</span><select id="atelier-theme" name="theme"><option value="">Tous les domaines</option></select></label>
+        <label for="metric">Une mesure que vous aimeriez suivre <span class="optional">(facultatif)</span><input maxlength="160" id="metric" name="indicateur" placeholder="Ex. Temps de trajet jusqu’au service"></label>
+        <p class="form-help">Utilisez des descriptions générales. Le formulaire travaille dans cette page.</p>
+        <button class="button button-primary" type="submit">Générer les pistes</button>
+        <p id="atelier-feedback" role="status"></p>
+      </form>
+      <section id="atelier-results" class="atelier-results" hidden aria-labelledby="atelier-result-title">
+        <div class="section-heading"><div><p class="overline">Hypothèses à tester</p><h2 id="atelier-result-title" tabindex="-1">Quatre voies possibles</h2></div><button class="button button-outline" id="atelier-download" type="button">Télécharger le canevas</button></div>
+        <p id="atelier-context" class="message"></p>
+        <div id="atelier-cards" class="catalogue-grid"></div>
+      </section>
+    </section>
+
+    <section id="methode-view" class="inside" hidden>
+      <a href="#catalogue" class="back-link">Retour au catalogue</a>
+      <header class="inside-header"><p class="overline">Méthode IDÉE-LAB</p><h1 tabindex="-1">De l’idée à l’essai.</h1><p>Un besoin documenté, plusieurs réponses possibles, puis des décisions guidées par ce que l’on apprend sur le terrain.</p></header>
+      <ol class="method-grid">
+        <li><h2>Écouter</h2><p>Décrire une difficulté avec les personnes concernées et rendre visible la situation actuelle.</p></li>
+        <li><h2>Explorer</h2><p>Comparer des réponses différentes, y compris une amélioration de ce qui existe déjà.</p></li>
+        <li><h2>Choisir un essai</h2><p>Préciser le responsable, les risques, l’indicateur, le point de comparaison et la règle d’arrêt.</p></li>
+        <li><h2>Décider</h2><p>Après l’essai, documenter les effets, les limites et la décision de poursuivre, d’adapter ou d’arrêter.</p></li>
+      </ol>
+      <article class="data-panel"><h2>Comment lire la maturité</h2>
+      <dl class="definition-list">
+        <div><dt>Piste à explorer</dt><dd>Une hypothèse de travail à confronter aux usages et aux sources.</dd></div>
+        <div><dt>Concept cadré</dt><dd>Une proposition formulée avec un essai et une mesure envisagés.</dd></div>
+        <div><dt>À réexaminer</dt><dd>Des éléments du dossier précédent appellent une nouvelle revue.</dd></div>
+        <div><dt>Pilote en cours</dt><dd>Un essai local lancé, avec un porteur et un protocole de mesure.</dd></div>
+        <div><dt>Résultats mesurés</dt><dd>Des observations de terrain publiées avec leur méthode et leurs limites.</dd></div>
+      </dl>
+      <p>Les références reprises des anciens dossiers servent de points de départ à une nouvelle recherche documentaire.</p>
+      <a class="button button-outline" href="docs/protocole.md" download>Télécharger le protocole complet</a></article>
+    </section>
+    <noscript><p class="message">Activez JavaScript pour consulter le catalogue et utiliser l’atelier.</p></noscript>
+  </main>
+  <footer class="site-footer frame"><span class="brand"><span class="brand-mark" aria-hidden="true">✦</span> Atlas des idées</span><p>Un catalogue d’opportunités pour la Polynésie française.</p><a href="#methode">Méthode IDÉE-LAB</a></footer>
+</body>
+</html>

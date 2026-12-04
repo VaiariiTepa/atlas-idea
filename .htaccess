@@ -1,0 +1,16 @@
+Options -Indexes
+DirectoryIndex index.html
+
+AddType text/javascript .mjs
+AddType text/markdown .md
+
+RewriteEngine On
+RewriteRule ^index-dashboard\.html$ /IDEE-LAB/ [R=302,L,NC]
+RewriteRule ^(?:scripts|content)(?:/|$) - [F,L,NC]
+RewriteRule (^|/)\.(?:[^/]+) - [F,L]
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
+</IfModule>
