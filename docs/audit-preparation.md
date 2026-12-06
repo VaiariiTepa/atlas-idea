@@ -19,3 +19,6 @@ Contrôle : comparaison du code et des exigences, sans inférer de résultat de 
 
 ## Phase 1 — architecture
 Séparation hors dépôt, contrat versionné, maturité distincte de l'autorisation, verrou temporaire de publication. Les tests de runtime et contrôles métier sont attendus dans les phases suivantes; ne pas confondre structure documentée et validation technique.
+
+## Phases 2–3 — recherche et germination
+Validateurs métier ajoutés. Tests Node 22 exécutés sur les trois modules sources correspondants: 6/6 réussis (sources synthétiques, preuves manquantes, URL dupliquées, normalisation, dates et liens inverses, alternatives/relations). Empreintes Git attendues : ab303a68470a92f8df4393eb0bcda08fd9e6ec4b, a12fe14e3d1b25caf1c2c3c7c43b967163623836, b18fd269ea076d516b36f2a07643c8a6976a6ee8. Contrôle structurel seulement; recherche réelle, capture réseau et vérification sémantique restent à réaliser après autorisation ou installation de l'outillage. Aucune idée ni source réelle ajoutée.

@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {validateEvidence,canonicalUrl} from '../scripts/validation/evidence.mjs';
+import {validateGermination} from '../scripts/validation/germination.mjs';
+const s={id:'s',url:'https://example.invalid/a',title:'Fixture',publisher:'Fixture',locator:'1',excerpt:'Fixture',limitations:'Synthetic',claim_supported:'Fixture',content_hash:'sha256:'+'a'.repeat(64),captured_at:'2026-01-01',consulted:true,synthetic:true,supports_fields:['c']};
+const c={id:'c',statement:'Fixture',kind:'fact',limitations:'Synthetic',field_evidence:['s']};
+const d={id:'fixture',need:'fixture',territory:'fixture',audiences:['fixture'],options:['baseline','selected','rejected'].map((decision,i)=>({id:'o'+i,mechanism:'m'+i,description:'fixture',tradeoff:'fixture',decision})),studies:{selectionRationale:'fixture',existingSolutions:'fixture',differentiation:'fixture',counterargument:'fixture'},relations:[]};
+test('synthetic accepted only in fixture mode',()=>{assert.deepEqual(validateEvidence([c],[s],{fixture:true}),[]);assert.ok(validateEvidence([c],[s]).length)});
+test('missing proof blocked',()=>assert.ok(validateEvidence([c],[]).length));
+test('duplicate canonical URL blocked',()=>assert.ok(validateEvidence([c],[s,{...s,id:'s2',url:s.url+'?utm_source=x'}],{fixture:true}).includes('duplicate url')));
+test('canonicalization preserves substantive query and rejects non-HTTPS',()=>{assert.equal(canonicalUrl('https://example.invalid/a?b=2&a=1&utm_medium=x#top'),'https://example.invalid/a?a=1&b=2');assert.throws(()=>canonicalUrl('http://example.invalid/a'))});
+test('invalid date and reverse linkage blocked',()=>{assert.ok(validateEvidence([c],[{...s,captured_at:'2026-02-30'}],{fixture:true}).length);assert.ok(validateEvidence([{...c,field_evidence:[]}],[s],{fixture:true}).includes('reverse mismatch'))});
+test('alternatives and baseline validated',()=>{assert.deepEqual(validateGermination(d),[]);assert.ok(validateGermination({...d,options:d.options.slice(0,2)}).length);assert.ok(validateGermination({...d,relations:[{target:'fixture',type:'parent',reason:'fixture'}]}).length)});
