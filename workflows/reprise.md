@@ -1,0 +1,3 @@
+# Reprise et collaboration GitHub
+
+Source de coordination: issue privée et fichier d'état; commits et PR constituent les preuves d'exécution. Ne pas créer d'issues publiques avec contenu privé. En cas de quota, arrêt ou changement de fournisseur, écrire la fiche de reprise et pousser uniquement dans le dépôt privé autorisé. Le successeur vérifie le SHA, les dépendances, les fichiers produits et les blocages, puis reprend sans écraser les résultats. Si aucun terminal ou rendu n'est disponible, transmettre la mission et le critère exact au prochain agent. Une PR est relue par un autre agent/personne; aucun force push ni réécriture historique. Le référentiel public est versionné et épinglé par SHA dans chaque dossier privé.

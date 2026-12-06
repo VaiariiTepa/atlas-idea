@@ -1,0 +1,21 @@
+{
+  "template": true,
+  "task_id": null,
+  "role": null,
+  "status": "blocked",
+  "dependencies": [],
+  "inputs": [],
+  "outputs": [],
+  "acceptance_criteria": [],
+  "owner": null,
+  "reviewer": null,
+  "base_commit": null,
+  "result_commit": null,
+  "reserved_paths": [],
+  "tools_required": [],
+  "tools_available": [],
+  "checks": [],
+  "blockers": [],
+  "handoff": null,
+  "publication_authorized": false
+}

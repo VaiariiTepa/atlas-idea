@@ -1,0 +1,380 @@
+{
+  "version": "1.0.0",
+  "scope": "private preparation and future authorized production",
+  "publication_locked": true,
+  "policy": "All 30 categories must be assessed. Required deliverables cannot be waived by an agent; adaptable outputs may be replaced with a justified equivalent, or exceptionally marked not_applicable only by owner approval. Missing data is a blocker, not zero or invented evidence. A grouped document must identify the pages covering each category.",
+  "categories": [
+    {
+      "id": "L01",
+      "family": "germination",
+      "title": "Rapport de germination",
+      "role": "germination",
+      "formats": [
+        "pdf"
+      ],
+      "policy": "required",
+      "content": "Origine, besoin, sélection argumentée, hypothèses, risques, limites et décision.",
+      "acceptance": "Comparer au scénario de référence et citer les preuves."
+    },
+    {
+      "id": "L02",
+      "family": "germination",
+      "title": "Étude du besoin",
+      "role": "recherche",
+      "formats": [
+        "pdf"
+      ],
+      "policy": "required",
+      "content": "Usages, bénéficiaires, exclusions, contexte et données locales.",
+      "acceptance": "Séparer constat et besoin supposé; préciser territoire et dates."
+    },
+    {
+      "id": "L03",
+      "family": "germination",
+      "title": "Analyse des alternatives",
+      "role": "germination",
+      "formats": [
+        "pdf"
+      ],
+      "policy": "required",
+      "content": "Au moins trois mécanismes distincts si pertinent, dont la référence; critères et compromis.",
+      "acceptance": "Justifier sélection et rejet, ne pas créer de fausse nouveauté."
+    },
+    {
+      "id": "L04",
+      "family": "germination",
+      "title": "Généalogie et relations",
+      "role": "germination",
+      "formats": [
+        "svg",
+        "json"
+      ],
+      "policy": "adaptable",
+      "content": "Graphe typé, raisons, liens et alternatives; une idée autonome est valide.",
+      "acceptance": "Aucun descendant forcé; si autonome, le graphe représente explicitement cette absence."
+    },
+    {
+      "id": "L05",
+      "family": "recherche",
+      "title": "Rapport de recherche approfondie",
+      "role": "recherche",
+      "formats": [
+        "pdf"
+      ],
+      "policy": "required",
+      "content": "Questions, méthodes, corpus, synthèse, lacunes et contre-preuves.",
+      "acceptance": "Chaque affirmation déterminante renvoie au registre canonique."
+    },
+    {
+      "id": "L06",
+      "family": "recherche",
+      "title": "Registre des sources",
+      "role": "recherche",
+      "formats": [
+        "json",
+        "csv"
+      ],
+      "policy": "required",
+      "content": "URL, auteur, titre, dates, accès, droits, localisation et empreinte.",
+      "acceptance": "Dédupliquer, déclarer les inaccessibles; ne pas simuler les consultations."
+    },
+    {
+      "id": "L07",
+      "family": "recherche",
+      "title": "Registre des preuves",
+      "role": "preuves",
+      "formats": [
+        "json",
+        "csv"
+      ],
+      "policy": "required",
+      "content": "Extraits/localisations, claims, limites, liens bidirectionnels.",
+      "acceptance": "Tout fait déterminant est étayé; extraits autorisés seulement."
+    },
+    {
+      "id": "L08",
+      "family": "recherche",
+      "title": "Rapport contradictoire",
+      "role": "contradiction",
+      "formats": [
+        "pdf"
+      ],
+      "policy": "required",
+      "content": "Échecs, objections, contre-exemples, biais et lacunes.",
+      "acceptance": "Évaluer les objections; ne pas écarter un résultat défavorable sans motif."
+    },
+    {
+      "id": "L09",
+      "family": "etudes",
+      "title": "Étude du marché ou des usages",
+      "role": "economie",
+      "formats": [
+        "pdf"
+      ],
+      "policy": "required",
+      "content": "Population, acteurs, demande, offres, accès et hypothèses.",
+      "acceptance": "Éviter les marchés fictifs; pour non-marchand, documenter usage et capacité."
+    },
+    {
+      "id": "L10",
+      "family": "etudes",
+      "title": "Étude de faisabilité",
+      "role": "technique",
+      "formats": [
+        "pdf"
+      ],
+      "policy": "required",
+      "content": "Contraintes locales, ressources, variantes, dépendances, maintenance.",
+      "acceptance": "Décrire les limites techniques et expertises requises."
+    },
+    {
+      "id": "L11",
+      "family": "etudes",
+      "title": "Étude réglementaire",
+      "role": "reglementation",
+      "formats": [
+        "pdf"
+      ],
+      "policy": "required",
+      "content": "Compétences, textes applicables, autorisations, questions ouvertes.",
+      "acceptance": "Textes datés et territorialisés; ne pas certifier la conformité sans validation."
+    },
+    {
+      "id": "L12",
+      "family": "etudes",
+      "title": "Étude d’impact",
+      "role": "impact",
+      "formats": [
+        "pdf"
+      ],
+      "policy": "required",
+      "content": "Effets sociaux, environnementaux, économiques, inclusion et indicateurs.",
+      "acceptance": "Distinguer effets attendus et mesurés; expliciter externalités."
+    },
+    {
+      "id": "L13",
+      "family": "economie",
+      "title": "Business plan ou modèle de viabilité",
+      "role": "economie",
+      "formats": [
+        "pdf"
+      ],
+      "policy": "required",
+      "content": "Payeurs, revenus ou financement, coûts, risques, ressources et pérennité.",
+      "acceptance": "Adapter au portage; aucune rentabilité inventée."
+    },
+    {
+      "id": "L14",
+      "family": "economie",
+      "title": "Modèle financier modifiable",
+      "role": "finance",
+      "formats": [
+        "xlsx"
+      ],
+      "policy": "required",
+      "content": "Hypothèses XPF, investissement, exploitation, trésorerie, formules et sources.",
+      "acceptance": "Vérifier formules, unités, scénarios, cellules inconnues et absence d'erreur."
+    },
+    {
+      "id": "L15",
+      "family": "economie",
+      "title": "Scénarios économiques",
+      "role": "finance",
+      "formats": [
+        "pdf"
+      ],
+      "policy": "required",
+      "content": "Prudent, central, favorable; sensibilité aux paramètres critiques et limites.",
+      "acceptance": "Reproduire les résultats du tableur; ne pas masquer les scénarios déficitaires."
+    },
+    {
+      "id": "L16",
+      "family": "economie",
+      "title": "Graphiques financiers",
+      "role": "finance",
+      "formats": [
+        "svg",
+        "png"
+      ],
+      "policy": "adaptable",
+      "content": "Graphiques justifiés avec unités, légende, scénario et source.",
+      "acceptance": "Comparer aux données du tableur; si donnée inconnue, expliciter la lacune."
+    },
+    {
+      "id": "L17",
+      "family": "technique",
+      "title": "Cahier des charges",
+      "role": "technique",
+      "formats": [
+        "pdf"
+      ],
+      "policy": "required",
+      "content": "Périmètre, exigences identifiées, contraintes, réception, maintenance et sécurité.",
+      "acceptance": "Chaque exigence a un critère testable; aucune certification simulée."
+    },
+    {
+      "id": "L18",
+      "family": "technique",
+      "title": "Architecture technique ou opérationnelle",
+      "role": "technique",
+      "formats": [
+        "pdf",
+        "svg"
+      ],
+      "policy": "required",
+      "content": "Composants, acteurs, flux, interfaces, dépendances et modes dégradés.",
+      "acceptance": "Cohérence avec le cahier des charges; variante opérationnelle pour les services."
+    },
+    {
+      "id": "L19",
+      "family": "technique",
+      "title": "Plan de réalisation",
+      "role": "technique",
+      "formats": [
+        "pdf"
+      ],
+      "policy": "required",
+      "content": "Étapes, dépendances, responsabilités, ressources, jalons et risques.",
+      "acceptance": "Ne pas présenter les délais estimés ou porteurs pressentis comme acquis."
+    },
+    {
+      "id": "L20",
+      "family": "technique",
+      "title": "Protocole d’expérimentation",
+      "role": "technique",
+      "formats": [
+        "pdf"
+      ],
+      "policy": "required",
+      "content": "Référence, indicateur, méthode, seuils, responsable, sécurité, arrêt.",
+      "acceptance": "Un protocole n'est pas un résultat réel; validations humaines signalées."
+    },
+    {
+      "id": "L21",
+      "family": "communication",
+      "title": "Guide citoyen",
+      "role": "redaction",
+      "formats": [
+        "pdf"
+      ],
+      "policy": "required",
+      "content": "Parcours, bénéfices, limites, participation et langage accessible.",
+      "acceptance": "Lecture autonome, compréhensible sans le dossier technique."
+    },
+    {
+      "id": "L22",
+      "family": "communication",
+      "title": "Dossier institutionnel",
+      "role": "redaction",
+      "formats": [
+        "pdf"
+      ],
+      "policy": "required",
+      "content": "Compétences, intérêt collectif, options, coûts, risques, décision demandée.",
+      "acceptance": "Distinguer décision proposée et autorisation effectivement obtenue."
+    },
+    {
+      "id": "L23",
+      "family": "communication",
+      "title": "Présentation de synthèse",
+      "role": "design",
+      "formats": [
+        "pptx"
+      ],
+      "policy": "required",
+      "content": "Présentation éditable: besoin, preuves, solution, viabilité, risques, décision.",
+      "acceptance": "Lisibilité, rendu des diapositives et chiffres conformes au dossier."
+    },
+    {
+      "id": "L24",
+      "family": "communication",
+      "title": "Infographie synthétique",
+      "role": "design",
+      "formats": [
+        "svg",
+        "png"
+      ],
+      "policy": "required",
+      "content": "Vue d'ensemble, fonctionnement et indicateurs pertinents.",
+      "acceptance": "Pas de visuel trompeur; sources et unités lisibles."
+    },
+    {
+      "id": "L25",
+      "family": "visuels",
+      "title": "Maquettes ou parcours d’usage",
+      "role": "design",
+      "formats": [
+        "pdf",
+        "svg",
+        "png"
+      ],
+      "policy": "adaptable",
+      "content": "Vue conceptuelle, parcours ou storyboard adapté au projet.",
+      "acceptance": "Légender le caractère conceptuel; inspecter le rendu."
+    },
+    {
+      "id": "L26",
+      "family": "visuels",
+      "title": "Prototype ou démonstrateur",
+      "role": "prototypage",
+      "formats": [
+        "html",
+        "zip",
+        "pdf"
+      ],
+      "policy": "adaptable",
+      "content": "Démonstrateur, simulation, maquette de service ou dossier de prototypage sûr.",
+      "acceptance": "Tester ce qui est effectivement exécutable; justifier toute impossibilité matérielle."
+    },
+    {
+      "id": "L27",
+      "family": "visuels",
+      "title": "Schémas de fonctionnement",
+      "role": "design",
+      "formats": [
+        "svg",
+        "pdf"
+      ],
+      "policy": "required",
+      "content": "Flux, acteurs, interfaces et légendes.",
+      "acceptance": "Vérifier cohérence avec les exigences et la conception."
+    },
+    {
+      "id": "L28",
+      "family": "validation",
+      "title": "Rapport d’audit complet",
+      "role": "audit",
+      "formats": [
+        "pdf",
+        "json"
+      ],
+      "policy": "required",
+      "content": "Contrôles de chaque livrable, anomalies, corrections, relecture indépendante.",
+      "acceptance": "Aucune anomalie critique/majeure ouverte; contrôles non exécutés signalés."
+    },
+    {
+      "id": "L29",
+      "family": "validation",
+      "title": "Manifeste des livrables",
+      "role": "orchestrateur",
+      "formats": [
+        "json"
+      ],
+      "policy": "required",
+      "content": "Version, état, chemin, taille, empreinte, auteur, revue, sources et limites.",
+      "acceptance": "Exactement une entrée pour chaque catégorie, sans chemin hors dossier."
+    },
+    {
+      "id": "L30",
+      "family": "validation",
+      "title": "Dossier ZIP final",
+      "role": "publication",
+      "formats": [
+        "zip"
+      ],
+      "policy": "required",
+      "content": "Archive des livrables autorisés; manifeste interne et inventaire externe.",
+      "acceptance": "Vérifier extraction, intégrité, absence de secrets et exclusion du ZIP lui-même."
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+# Audit indépendant (modèle)
+
+Indiquer l'identifiant et la version du dossier, le SHA des entrées, le nom/rôle de l'auditeur distinct de l'auteur et les capacités disponibles. Pour chaque L01–L30 : fichiers, contrôle exécuté, méthode, résultat, preuve/localisation, limitation. Vérifier les affirmations, les formules, les contradictions, les rendus page par page, les droits, la sécurité, les formats et l'accessibilité. Classer anomalies critical/major/minor/suggestion, attribuer responsable, correction, critère et nouvelle revue. Aucun critique/majeur ouvert avant conformité. Si un contrôle est impossible, noter blocked et l'action requise. Une revue ne vaut pas autorisation de publication.

@@ -1,0 +1,238 @@
+{
+  "version": "1.0.0",
+  "template": true,
+  "enabled": false,
+  "gate": "owner pilot authorization + private workspace access",
+  "tasks": [
+    {
+      "id": "T01",
+      "role": "orchestrateur",
+      "dependsOn": [],
+      "title": "Autorisation de pilote et capacités",
+      "outputs": [],
+      "status": "blocked",
+      "reason": "Pilot not approved; template only"
+    },
+    {
+      "id": "T02",
+      "role": "recherche",
+      "dependsOn": [
+        "T01"
+      ],
+      "title": "Recherche, besoin et sources",
+      "outputs": [
+        "L02",
+        "L05",
+        "L06"
+      ],
+      "status": "blocked",
+      "reason": "Pilot not approved; template only"
+    },
+    {
+      "id": "T03",
+      "role": "contradiction",
+      "dependsOn": [
+        "T02"
+      ],
+      "title": "Contre-expertise",
+      "outputs": [
+        "L08"
+      ],
+      "status": "blocked",
+      "reason": "Pilot not approved; template only"
+    },
+    {
+      "id": "T04",
+      "role": "preuves",
+      "dependsOn": [
+        "T02",
+        "T03"
+      ],
+      "title": "Consolidation et traçabilité",
+      "outputs": [
+        "L07"
+      ],
+      "status": "blocked",
+      "reason": "Pilot not approved; template only"
+    },
+    {
+      "id": "T05",
+      "role": "germination",
+      "dependsOn": [
+        "T04"
+      ],
+      "title": "Germination, alternatives et relations",
+      "outputs": [
+        "L01",
+        "L03",
+        "L04"
+      ],
+      "status": "blocked",
+      "reason": "Pilot not approved; template only"
+    },
+    {
+      "id": "T06",
+      "role": "economie",
+      "dependsOn": [
+        "T05"
+      ],
+      "title": "Marché et viabilité",
+      "outputs": [
+        "L09",
+        "L13"
+      ],
+      "status": "blocked",
+      "reason": "Pilot not approved; template only"
+    },
+    {
+      "id": "T07",
+      "role": "reglementation",
+      "dependsOn": [
+        "T05"
+      ],
+      "title": "Cadre réglementaire",
+      "outputs": [
+        "L11"
+      ],
+      "status": "blocked",
+      "reason": "Pilot not approved; template only"
+    },
+    {
+      "id": "T08",
+      "role": "impact",
+      "dependsOn": [
+        "T05"
+      ],
+      "title": "Impacts",
+      "outputs": [
+        "L12"
+      ],
+      "status": "blocked",
+      "reason": "Pilot not approved; template only"
+    },
+    {
+      "id": "T09",
+      "role": "technique",
+      "dependsOn": [
+        "T06",
+        "T07",
+        "T08"
+      ],
+      "title": "Faisabilité, exigences et expérimentation",
+      "outputs": [
+        "L10",
+        "L17",
+        "L18",
+        "L19",
+        "L20"
+      ],
+      "status": "blocked",
+      "reason": "Pilot not approved; template only"
+    },
+    {
+      "id": "T10",
+      "role": "finance",
+      "dependsOn": [
+        "T06",
+        "T09"
+      ],
+      "title": "Modèle financier, scénarios et graphiques",
+      "outputs": [
+        "L14",
+        "L15",
+        "L16"
+      ],
+      "status": "blocked",
+      "reason": "Pilot not approved; template only"
+    },
+    {
+      "id": "T11",
+      "role": "redaction",
+      "dependsOn": [
+        "T07",
+        "T08",
+        "T09",
+        "T10"
+      ],
+      "title": "Lectures citoyenne et institutionnelle",
+      "outputs": [
+        "L21",
+        "L22"
+      ],
+      "status": "blocked",
+      "reason": "Pilot not approved; template only"
+    },
+    {
+      "id": "T12",
+      "role": "design",
+      "dependsOn": [
+        "T09",
+        "T10",
+        "T11"
+      ],
+      "title": "Présentation, maquettes et schémas",
+      "outputs": [
+        "L23",
+        "L24",
+        "L25",
+        "L27"
+      ],
+      "status": "blocked",
+      "reason": "Pilot not approved; template only"
+    },
+    {
+      "id": "T13",
+      "role": "prototypage",
+      "dependsOn": [
+        "T09"
+      ],
+      "title": "Démonstrateur",
+      "outputs": [
+        "L26"
+      ],
+      "status": "blocked",
+      "reason": "Pilot not approved; template only"
+    },
+    {
+      "id": "T14",
+      "role": "audit",
+      "dependsOn": [
+        "T11",
+        "T12",
+        "T13"
+      ],
+      "title": "Audit et corrections",
+      "outputs": [
+        "L28"
+      ],
+      "status": "blocked",
+      "reason": "Pilot not approved; template only"
+    },
+    {
+      "id": "T15",
+      "role": "orchestrateur",
+      "dependsOn": [
+        "T14"
+      ],
+      "title": "Manifeste validé",
+      "outputs": [
+        "L29"
+      ],
+      "status": "blocked",
+      "reason": "Pilot not approved; template only"
+    },
+    {
+      "id": "T16",
+      "role": "publication",
+      "dependsOn": [
+        "T15"
+      ],
+      "title": "Archive contrôlée et vérification de divulgation",
+      "outputs": [
+        "L30"
+      ],
+      "status": "blocked",
+      "reason": "Pilot not approved; template only"
+    }
+  ]
+}

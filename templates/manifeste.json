@@ -1,0 +1,252 @@
+{
+  "template": true,
+  "contract_version": "1.0.0",
+  "idea_id": null,
+  "dossier_version": null,
+  "reference_commit": null,
+  "source_digest": null,
+  "quality": "draft",
+  "publication_authorized": false,
+  "deliverables": [
+    {
+      "id": "L01",
+      "status": "pending",
+      "files": [],
+      "justification": null,
+      "review": null,
+      "checks": []
+    },
+    {
+      "id": "L02",
+      "status": "pending",
+      "files": [],
+      "justification": null,
+      "review": null,
+      "checks": []
+    },
+    {
+      "id": "L03",
+      "status": "pending",
+      "files": [],
+      "justification": null,
+      "review": null,
+      "checks": []
+    },
+    {
+      "id": "L04",
+      "status": "pending",
+      "files": [],
+      "justification": null,
+      "review": null,
+      "checks": []
+    },
+    {
+      "id": "L05",
+      "status": "pending",
+      "files": [],
+      "justification": null,
+      "review": null,
+      "checks": []
+    },
+    {
+      "id": "L06",
+      "status": "pending",
+      "files": [],
+      "justification": null,
+      "review": null,
+      "checks": []
+    },
+    {
+      "id": "L07",
+      "status": "pending",
+      "files": [],
+      "justification": null,
+      "review": null,
+      "checks": []
+    },
+    {
+      "id": "L08",
+      "status": "pending",
+      "files": [],
+      "justification": null,
+      "review": null,
+      "checks": []
+    },
+    {
+      "id": "L09",
+      "status": "pending",
+      "files": [],
+      "justification": null,
+      "review": null,
+      "checks": []
+    },
+    {
+      "id": "L10",
+      "status": "pending",
+      "files": [],
+      "justification": null,
+      "review": null,
+      "checks": []
+    },
+    {
+      "id": "L11",
+      "status": "pending",
+      "files": [],
+      "justification": null,
+      "review": null,
+      "checks": []
+    },
+    {
+      "id": "L12",
+      "status": "pending",
+      "files": [],
+      "justification": null,
+      "review": null,
+      "checks": []
+    },
+    {
+      "id": "L13",
+      "status": "pending",
+      "files": [],
+      "justification": null,
+      "review": null,
+      "checks": []
+    },
+    {
+      "id": "L14",
+      "status": "pending",
+      "files": [],
+      "justification": null,
+      "review": null,
+      "checks": []
+    },
+    {
+      "id": "L15",
+      "status": "pending",
+      "files": [],
+      "justification": null,
+      "review": null,
+      "checks": []
+    },
+    {
+      "id": "L16",
+      "status": "pending",
+      "files": [],
+      "justification": null,
+      "review": null,
+      "checks": []
+    },
+    {
+      "id": "L17",
+      "status": "pending",
+      "files": [],
+      "justification": null,
+      "review": null,
+      "checks": []
+    },
+    {
+      "id": "L18",
+      "status": "pending",
+      "files": [],
+      "justification": null,
+      "review": null,
+      "checks": []
+    },
+    {
+      "id": "L19",
+      "status": "pending",
+      "files": [],
+      "justification": null,
+      "review": null,
+      "checks": []
+    },
+    {
+      "id": "L20",
+      "status": "pending",
+      "files": [],
+      "justification": null,
+      "review": null,
+      "checks": []
+    },
+    {
+      "id": "L21",
+      "status": "pending",
+      "files": [],
+      "justification": null,
+      "review": null,
+      "checks": []
+    },
+    {
+      "id": "L22",
+      "status": "pending",
+      "files": [],
+      "justification": null,
+      "review": null,
+      "checks": []
+    },
+    {
+      "id": "L23",
+      "status": "pending",
+      "files": [],
+      "justification": null,
+      "review": null,
+      "checks": []
+    },
+    {
+      "id": "L24",
+      "status": "pending",
+      "files": [],
+      "justification": null,
+      "review": null,
+      "checks": []
+    },
+    {
+      "id": "L25",
+      "status": "pending",
+      "files": [],
+      "justification": null,
+      "review": null,
+      "checks": []
+    },
+    {
+      "id": "L26",
+      "status": "pending",
+      "files": [],
+      "justification": null,
+      "review": null,
+      "checks": []
+    },
+    {
+      "id": "L27",
+      "status": "pending",
+      "files": [],
+      "justification": null,
+      "review": null,
+      "checks": []
+    },
+    {
+      "id": "L28",
+      "status": "pending",
+      "files": [],
+      "justification": null,
+      "review": null,
+      "checks": []
+    },
+    {
+      "id": "L29",
+      "status": "pending",
+      "files": [],
+      "justification": null,
+      "review": null,
+      "checks": []
+    },
+    {
+      "id": "L30",
+      "status": "pending",
+      "files": [],
+      "justification": null,
+      "review": null,
+      "checks": []
+    }
+  ]
+}
