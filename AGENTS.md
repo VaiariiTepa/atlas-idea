@@ -6,3 +6,4 @@
 - Les chiffres, autorisations et résultats exigent une source réellement consultée. Distinguer hypothèse, observation et résultat. N’ajouter aucun secret ni donnée individuelle aux données publiques.
 - Utiliser Material 3 Expressive comme système visuel de référence. Conserver le contraste clair et sombre, la navigation au clavier et la préférence de mouvement réduit.
 - Après une édition, générer les données et exécuter les vérifications indiquées dans le README.
+- Pour la reprise, lire [la note sur les livrables](content/reprise-livrables.md) avant de modifier le protocole ou de produire un nouveau lot.
