@@ -84,9 +84,6 @@ let activeIdea = null;
 let currentRoute = 'home';
 let previousCard = null;
 let cardOrigin = false;
-const featureOrder = ['gestion-eaux-pluviales-bassins-tampons-atolls-pf', 'machines-glace-solaire-pecheurs-atolls', 'bibliotheque-outils-quartier',
-  'radio-savoirs-reo', 'micro-reseaux-solaire-stockage-batteries-atolls', 'relais-aidants-quartier'];
-const featureRank = new Map(featureOrder.map((id, index) => [id, index]));
 const profileButtons = new Map();
 
 function setProfile(key) {
@@ -197,7 +194,7 @@ function renderCatalogue() {
   const count = matching.length;
   byId('result-count').textContent = count + (count === 1 ? ' idée' : ' idées') +
     (count > visibleCount ? ' · ' + visibleCount + ' affichées' : '');
-  if (!count) grid.append(el('p', 'message', favoriteView && !favorites.size ? 'Enregistrez une fiche pour la retrouver ici.' : 'Aucune idée ne correspond. Essayez une autre recherche ou effacez les filtres.'));
+  if (!count) grid.append(el('p', 'message', !ideas.length ? 'Le catalogue est vide. Les nouvelles idées apparaîtront ici.' : favoriteView && !favorites.size ? 'Enregistrez une fiche pour la retrouver ici.' : 'Aucune idée ne correspond. Essayez une autre recherche ou effacez les filtres.'));
   byId('more-button').hidden = count <= visibleCount;
   byId('reset-button').hidden = !Object.values(filters).some(control => control.value);
 }
@@ -239,7 +236,7 @@ function entryList(items) {
   return list;
 }
 function sourceText(idea) {
-  return idea.sources.length ? 'Références issues des anciens dossiers. Elles éclairent le contexte et restent à relire lors d’une nouvelle revue.' :
+  return idea.sources.length ? 'Références documentaires à vérifier lors de la revue.' :
     'Aucune référence publique associée à cette fiche. Le besoin et les conditions locales restent à documenter.';
 }
 function reviewItems(review) {
@@ -261,7 +258,7 @@ function renderIdea(idea) {
   const title = el('h1', '', idea.title);
   title.tabIndex = -1;
   const tags = el('div', 'tag-row');
-  tags.append(badge(stages[idea.stage], 'stage-' + idea.stage), badge(forms[idea.form]), badge(idea.origin === 'archive' ? 'Idée reprise' : 'Nouvelle piste'));
+  tags.append(badge(stages[idea.stage], 'stage-' + idea.stage), badge(forms[idea.form]));
   const actions = el('div', 'detail-actions');
   const download = iconButton('Télécharger la fiche active', 'download', 'button button-outline');
   download.append(el('span', '', 'Télécharger'));
@@ -358,9 +355,9 @@ function route(moveFocus = true) {
   activeIdea = ideaId ? ideas.find(idea => idea.id === ideaId) : null;
   if (activeIdea) renderIdea(activeIdea);
   else if (ideaId) {
-    const header = el('h1', '', 'Cette idée est introuvable');
-    header.tabIndex = -1;
-    views.idea.replaceChildren(link('#catalogue', 'Retour au catalogue', 'back-link'), header);
+    history.replaceState(null, '', '#catalogue');
+    route(moveFocus);
+    return;
   }
   document.title = activeIdea ? activeIdea.title + ' · Atlas des idées' : 'Atlas des idées · IDÉE-LAB';
   if (hash === 'catalogue') {
@@ -413,10 +410,14 @@ byId('atelier-download').addEventListener('click', () => {
 updateFavoriteBar();
 if (location.hash === '#atelier' || location.hash === '#methode') route(false);
 try {
-  const response = await fetch('data/catalogue.json');
+  const response = await fetch('data/catalogue.json', { cache: 'no-store' });
   if (!response.ok) throw new Error('Catalogue indisponible');
   ideas = await response.json();
-  ideas.sort((a, b) => (featureRank.get(a.id) ?? 100) - (featureRank.get(b.id) ?? 100) || a.title.localeCompare(b.title, 'fr'));
+  const validIds = new Set(ideas.map(idea => idea.id));
+  for (const id of favorites) if (!validIds.has(id)) favorites.delete(id);
+  storage('favoris', [...favorites]);
+  updateFavoriteBar();
+  ideas.sort((a, b) => a.title.localeCompare(b.title, 'fr'));
   renderCatalogue();
   route(false);
 } catch {

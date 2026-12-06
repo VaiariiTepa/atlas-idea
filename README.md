@@ -4,7 +4,7 @@ Catalogue d’idées et atelier d’exploration pour la Polynésie française. L
 
 ## Contenu
 
-- 49 propositions de l’ancien catalogue réécrites et six pistes nouvelles.
+- Un catalogue initialement vide, prêt à recevoir de nouvelles propositions.
 - Une fiche par idée, quatre lectures, recherche, filtres, favoris locaux et exports Markdown.
 - Atelier de cadrage avec quatre voies et canevas téléchargeable.
 - [Protocole de production et de publication](docs/protocole.md).
@@ -14,7 +14,7 @@ Le site est statique. Apache sert les pages, sans base de données ni clé. Les 
 
 ## Modifier le catalogue
 
-Éditer les fiches et les compléments comme décrit dans le protocole, puis exécuter avec Node.js 22 ou supérieur.
+Ajouter des fiches et des compléments comme décrit dans le protocole, puis exécuter avec Node.js 22 ou supérieur.
 
 ```text
 node scripts/publier.mjs

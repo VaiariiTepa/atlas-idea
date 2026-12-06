@@ -5,12 +5,16 @@ import { atelier, normaliser, profiles, sections, stages } from '../assets/catal
 
 const ideas = JSON.parse(await readFile(new URL('../data/catalogue.json', import.meta.url), 'utf8'));
 
-test('le catalogue conserve toutes les idées reprises et les relations sont valides', () => {
+test('le catalogue correspond au portefeuille actif et les relations sont valides', async () => {
   const ids = new Set(ideas.map(idea => idea.id));
   assert.equal(ids.size, ideas.length);
-  assert.equal(ideas.filter(idea => idea.origin === 'archive').length, 49);
-  assert.ok(ideas.filter(idea => idea.origin === 'new').length >= 6);
-  assert.ok(ideas.some(idea => idea.related.length > 1));
+  const raw = await readFile(new URL('../content/portefeuille.txt', import.meta.url), 'utf8');
+  const expectedIds = raw.trim() ? raw.trim().split(/\r?\n/).map(line => line.split('|')[0].trim()) : [];
+  assert.deepEqual([...ids].sort(), expectedIds.sort());
+  for (const file of ['provenance.json', 'lectures.json', 'revues.json']) {
+    const entries = JSON.parse(await readFile(new URL('../content/' + file, import.meta.url), 'utf8'));
+    for (const id of Object.keys(entries)) assert.ok(ids.has(id));
+  }
   for (const idea of ideas) {
     assert.ok(idea.related.every(id => id !== idea.id && ids.has(id)));
     assert.ok(Object.hasOwn(stages, idea.stage));
@@ -29,12 +33,12 @@ test('chaque fiche fournit quatre lectures adaptées', () => {
 
 test('les axes de l’atelier gardent le contexte et un indicateur utilisable', () => {
   assert.throws(() => atelier({ besoin: '   ', territoire: 'Paea', acteurs: 'Habitants', indicateur: '' }));
-  const input = { besoin: ' Accès aux outils ', territoire: 'Paea', acteurs: 'Habitants', indicateur: '' };
+  const input = { besoin: ' Accès à un service ', territoire: 'Paea', acteurs: 'Habitants', indicateur: '' };
   const routes = atelier(input);
   assert.equal(routes.length, 4);
   assert.equal(new Set(routes.map(route => route.channel)).size, 4);
-  assert.ok(routes.every(route => route.need === 'Accès aux outils' && route.place === 'Paea' && route.people === 'Habitants' && route.indicator));
-  assert.ok(atelier({ ...input, indicateur: 'Prêts par personne' }).every(route => route.indicator === 'Prêts par personne'));
+  assert.ok(routes.every(route => route.need === 'Accès à un service' && route.place === 'Paea' && route.people === 'Habitants' && route.indicator));
+  assert.ok(atelier({ ...input, indicateur: 'Demandes par personne' }).every(route => route.indicator === 'Demandes par personne'));
   const forWater = atelier({ ...input, theme: 'water' });
   assert.ok(forWater.every(route => route.theme === 'Eau'));
   assert.notDeepEqual(forWater.map(route => route.title), routes.map(route => route.title));
