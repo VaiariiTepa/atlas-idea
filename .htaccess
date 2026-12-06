@@ -6,7 +6,7 @@ AddType text/markdown .md
 
 RewriteEngine On
 RewriteRule ^index-dashboard\.html$ /IDEE-LAB/ [R=302,L,NC]
-RewriteRule ^(?:scripts|content)(?:/|$) - [F,L,NC]
+RewriteRule ^(?:scripts|content|schemas|templates|tests|workflows|private|workspace|work-depot|output|dist)(?:/|$) - [F,L,NC]
 RewriteRule (^|/)\.(?:[^/]+) - [F,L]
 
 <IfModule mod_headers.c>

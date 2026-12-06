@@ -13,6 +13,7 @@ const readJson = async (file) => JSON.parse((await readFile(file, 'utf8')).repla
 const args = process.argv.slice(2);
 if (args.some(arg => arg !== '--check')) throw new Error('Argument inconnu.');
 const [raw, provenance, readings, reviews] = await Promise.all([readFile(input, 'utf8'), readJson(registry), supplemental('lectures.json'), supplemental('revues.json')]);
+if (raw.trim()) throw new Error('Publication verrouillée : autorisation du pilote requise.');
 const hasText = value => typeof value === 'string' && value.trim().length > 0;
 const isDate = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value));
 const isPublicUrl = value => {

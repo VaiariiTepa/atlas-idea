@@ -4,3 +4,11 @@
 /test-results/
 /playwright-report/
 *.log
+/private/
+/workspace/
+/work-depot/
+/output/
+/dist/
+/.venv/
+__pycache__/
+*.pyc
