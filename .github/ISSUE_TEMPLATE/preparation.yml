@@ -1,0 +1,23 @@
+name: Chantier préparatoire
+description: Mission technique publique sans donnée de production privée
+title: "[Préparation] "
+body:
+  - type: textarea
+    id: scope
+    attributes:
+      label: Mission et périmètre (public uniquement)
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Critères d'acceptation et preuves attendues
+    validations:
+      required: true
+  - type: checkboxes
+    id: guard
+    attributes:
+      label: Verrou
+      options:
+        - label: Aucune idée réelle ni donnée privée dans cette issue.
+          required: true

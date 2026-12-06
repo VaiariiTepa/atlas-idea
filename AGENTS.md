@@ -1,13 +1,10 @@
-# ATLAS DES IDÉES · IDÉE-LAB
+# ATLAS IDEA — Instructions des agents
 
-- Lire [le protocole](docs/protocole.md) avant toute modification de la chaîne éditoriale.
-- Chaque fiche part d’un usage et aboutit à un premier essai et à une mesure. Les quatre lectures dérivent d’un seul dossier.
-- Les liens de parenté peuvent être des relations entre idées. Le portefeuille accepte aussi des idées autonomes.
-- Les chiffres, autorisations et résultats exigent une source réellement consultée. Distinguer hypothèse, observation et résultat. N’ajouter aucun secret ni donnée individuelle aux données publiques.
-- Utiliser Material 3 Expressive comme système visuel de référence. Conserver le contraste clair et sombre, la navigation au clavier et la préférence de mouvement réduit.
-- Après une édition, générer les données et exécuter les vérifications indiquées dans le README.
-- Lire [les exigences de qualité des livrables](content/qualite-livrables.md) avant de produire un nouveau dossier.
-
-## Verrou préparatoire
-- Consulter docs/architecture.md et docs/audit-preparation.md. Aucune idée réelle, aucune importation d'archives, aucune publication avant feu vert distinct pour le pilote. Ne jamais réintroduire les anciennes fiches.
-- Entrées et sorties de travail hors dépôt public; fixtures techniques sans idée réelle. Les agents documentent leurs tests et limites; une validation non exécutée n'est jamais déclarée réussie.
+## Point d'entrée obligatoire
+1. Lire [Agent Native](docs/agent-native.md), [charte qualité](referentiel/charte-qualite.md), [contrat des 30 livrables](referentiel/contrat-livrables.json), [workflow](workflows/production.md), [missions](workflows/production.json) et [reprise](workflows/reprise.md).
+2. Identifier la mission autorisée, les capacités réelles, les dépendances et la règle d'acceptation; lire le fichier de rôle dans agents/. Ne pas exécuter un workflow simplement parce qu'il est présent.
+3. Pendant la préparation, rester sur l'infrastructure et les fixtures techniques isolées. Catalogue à zéro. Aucun pilote, aucune idée réelle, aucune réimportation, aucune publication avant décision explicite de Vaiarii. Ne pas contourner le verrou de publication.
+4. Les dossiers réels, pièces, logs et audits de production appartiennent à un espace privé distinct. Le dépôt public ne contient que référentiels, modèles, site et livrables expressément approuvés.
+5. Produire via outils disponibles, sans moteur de génération permanent imposé. Les scripts existants sont des contrôles déterministes utiles, non des producteurs intellectuels. Documenter les outils et tests réellement exécutés; transmettre si une capacité manque.
+6. Appliquer une revue distincte de l'auteur, traiter les anomalies et garder les traces de validation. Une validation automatique ne remplace ni l'audit sémantique ni le feu vert humain.
+7. Conserver le site statique, Material 3 Expressive, les thèmes clair/sombre et l'accessibilité. Après modification du site, contrôler le catalogue vide et exécuter les tests du README.

@@ -41,6 +41,8 @@ Une fiche téléchargeable reflète le profil actif. Une note d’exploration pe
 
 ## Exploitation du catalogue
 
+**Verrou actif :** les étapes de production et de publication réelle sont suspendues. Pour les futures missions, le [workflow Agent Native](../workflows/production.md) et le [contrat](../referentiel/contrat-livrables.json) priment sur la procédure historique d'alimentation du site. Les opérations ci-dessous décrivent le format du site, et non une autorisation de l'alimenter.
+
 1. Dans l’Atelier, saisir besoin, territoire, acteurs, thème et indicateur facultatifs. Exporter le canevas et confronter les pistes à la situation de départ. Les suggestions sont des variantes de méthode calculées dans le navigateur.
 2. Dans le dépôt local, ajouter une ligne dans **content/portefeuille.txt**. Suivre l’ordre identifiant, thème, forme, territoire, titre, résumé, essai, indicateur, risque, porteurs, modèle économique, stade facultatif.
 3. Pour ajouter une section propre à un profil, utiliser **content/lectures.json**. Pour citer une nouvelle source, utiliser **content/provenance.json** avec la date réelle de capture. Le champ links accepte une liste d’identifiants de fiches liées. Les champs publics ne contiennent ni contact privé ni donnée personnelle.

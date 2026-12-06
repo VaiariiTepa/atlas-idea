@@ -1,31 +1,16 @@
-# Atlas des idées · IDÉE-LAB
+# Atlas des idées · IDÉE-LAB — Agent Native
 
-Catalogue d’idées et atelier d’exploration pour la Polynésie française. La version XAMPP s’ouvre sur [localhost/IDEE-LAB](http://localhost/IDEE-LAB/).
+Catalogue et laboratoire d'innovation pour la Polynésie française. Site statique XAMPP : localhost/IDEE-LAB/. Catalogue actuellement vide; aucune idée ni publication autorisée.
 
-## Contenu
+## Démarrage pour un agent IA
+Lire [AGENTS.md](AGENTS.md), [architecture Agent Native](docs/agent-native.md), [contrat de livrables](referentiel/contrat-livrables.json), [workflow de production](workflows/production.md) et [reprise](workflows/reprise.md). Les rôles sont dans agents/, les modèles dans templates/. Le plan JSON est déclaratif; il ne démarre pas d'agents automatiquement.
 
-- Un catalogue initialement vide, prêt à recevoir de nouvelles propositions.
-- Une fiche par idée, quatre lectures, recherche, filtres, favoris locaux et exports Markdown.
-- Atelier de cadrage avec quatre voies et canevas téléchargeable.
-- [Protocole de production et de publication](docs/protocole.md).
-- Illustration de couverture originale représentant un atoll non identifié.
+## Contrôles techniques
+Node.js 22 ou supérieur. Les commandes de contrôle sont des aides reproductibles, et non un moteur de génération de dossiers.
 
-Le site est statique. Apache sert les pages, sans base de données ni clé. Les thèmes clair et sombre utilisent un seul système de composants inspiré de Material 3 Expressive.
-
-## Modifier le catalogue
-
-Ajouter des fiches et des compléments comme décrit dans le protocole, puis exécuter avec Node.js 22 ou supérieur.
-
-```text
-node scripts/publier.mjs
+```sh
 node scripts/publier.mjs --check
-node --test scripts/catalogue.test.mjs
+node --test scripts/catalogue.test.mjs tests/*.test.mjs
 ```
 
-Sur XAMPP, les dossiers **content** et **scripts** sont bloqués depuis le site par la configuration Apache. Les fichiers publics se trouvent dans **assets**, **data**, **docs** et la racine HTML. La route historique **index-dashboard.html** redirige vers l’accueil.
-
-## Refonte préparatoire
-- [Architecture canonique](docs/architecture.md)
-- [Audit et état des phases](docs/audit-preparation.md)
-
-Le catalogue est verrouillé à zéro pendant la préparation. Les dossiers de travail restent hors du dépôt public.
+Les dossiers internes sont bloqués par Apache; le dépôt Git lui-même reste public. Installer un [espace privé distinct](docs/espace-prive.md) avant toute production réelle. Le [journal d'audit](docs/audit-preparation.md) documente les validations et limites. Le protocole éditorial reste dans docs/protocole.md.
