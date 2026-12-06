@@ -28,3 +28,6 @@ Noyau de calcul XPF et contrôles d'études/risques/essai ajoutés. 7/7 assertio
 
 ## Réorientation Agent Native
 Référentiel, 30 catégories, 15 rôles et 16 missions ajoutés au commit 05ab33f8ad0c68deaddc9febc8a7a41fb5421faa. Sept contrôles structurels effectués avant intégration : quantité et unicité des catégories, rôles connus, affectation unique, rôles des tâches, ordre acyclique, verrou. Aucun agent externe lancé, aucun dossier produit, aucune validation de qualité finale. Les anciennes validations sont des aides, non des moteurs de production obligatoires. Création du dépôt privé et test de bout en bout encore requis.
+
+## Interface et garde de publication
+Bibliothèque et téléchargements par fiche ajoutés, index vide et chemins publics strictement validés. Ancien générateur de catalogue remplacé par une garde minimale vérifiant les deux index, les registres vides et le répertoire public. Les tests unitaires de chemin et d'index sont présents. Exécution de la suite complète et rendu navigateur à vérifier; aucune publication ni donnée réelle. L'atelier privé est initialisé séparément.

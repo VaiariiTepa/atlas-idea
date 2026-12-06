@@ -13,4 +13,6 @@ node scripts/publier.mjs --check
 node --test scripts/catalogue.test.mjs tests/*.test.mjs
 ```
 
-Les dossiers internes sont bloqués par Apache; le dépôt Git lui-même reste public. Installer un [espace privé distinct](docs/espace-prive.md) avant toute production réelle. Le [journal d'audit](docs/audit-preparation.md) documente les validations et limites. Le protocole éditorial reste dans docs/protocole.md.
+Les dossiers internes sont bloqués par Apache; le dépôt Git lui-même reste public. Utiliser l'[espace privé distinct](docs/espace-prive.md) avant toute production réelle. Le [journal d'audit](docs/audit-preparation.md) documente les validations et limites. Le protocole éditorial reste dans docs/protocole.md.
+
+Bibliothèque publique : [contrat de diffusion](docs/publications.md). Les index restent vides; le script de publication est réduit à un contrôle de verrou. Les agents produisent directement les livrables avec leurs outils.

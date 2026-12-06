@@ -239,3 +239,6 @@
     .definition-list > div, .source-list li { break-inside: avoid; }
   }
 }
+
+/* Bibliothèque : styles basés sur les variables clair/sombre existantes. */
+.library-controls{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;margin-top:20px}.library-controls label{display:grid;gap:8px;font-weight:700}.library-controls input,.library-controls select{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;color:var(--text);background:var(--surface)}.document-panel{margin-block:16px}.document-list{list-style:none;padding:0;display:grid;gap:12px}.document-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);border-radius:16px}.document-detail{display:grid;gap:4px;min-width:0;overflow-wrap:anywhere}.document-detail small{color:var(--muted)}@media(max-width:600px){.library-controls{grid-template-columns:1fr}.document-row{align-items:flex-start;flex-direction:column}}

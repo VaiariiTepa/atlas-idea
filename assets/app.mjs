@@ -1,3 +1,4 @@
+import { publicDocuments } from './publications.mjs';
 import { themes, forms, territories, stages, profiles, sections, normaliser, atelier } from './catalogue.mjs';
 
 const byId = id => document.getElementById(id);
@@ -80,6 +81,8 @@ const filters = { search: byId('search'), domain: byId('domain'), territory: byI
 const batchSize = 12;
 let visibleCount = batchSize;
 let ideas = [];
+let publications = [];
+let publicationError = false;
 let activeIdea = null;
 let currentRoute = 'home';
 let previousCard = null;
@@ -249,6 +252,36 @@ function renderPerspective(idea) {
   const pane = byId('perspective-data');
   pane.replaceChildren(el('p', 'overline', profile.detail), el('h2', '', profile.file), entryList(sections(idea, selectedProfile)));
 }
+function documentsPanel(entries, heading = 'Livrables approuvés') {
+  const panel=el('section','data-panel document-panel');
+  panel.append(el('h2','',heading));
+  if (!entries.length) {
+    panel.append(el('p','message',publicationError?'La bibliothèque n’a pas pu être chargée.':'Aucun document approuvé disponible.'));
+    return panel;
+  }
+  const list=el('ul','document-list');
+  for (const doc of entries) {
+    const row=el('li','document-row');
+    const detail=el('div','document-detail');
+    const idea=ideas.find(i=>i.id===doc.ideaId);
+    detail.append(el('strong','',doc.title),el('small','',doc.category+' · '+doc.format.toUpperCase()+' · v'+doc.version+' · '+Math.ceil(doc.bytes/1024)+' Ko'));
+    if(idea) detail.append(link('#idee/'+idea.id,idea.title));
+    const anchor=link(doc.path,'Télécharger','button button-outline');
+    anchor.download='';
+    row.append(detail,anchor);list.append(row);
+  }
+  panel.append(list);return panel;
+}
+function renderLibrary() {
+  const q=normaliser(byId('library-search').value).trim();
+  const format=byId('library-format').value;
+  const entries=publications.filter(d=>(!format||d.format===format)&&normaliser([d.title,d.category,ideas.find(i=>i.id===d.ideaId)?.title??''].join(' ')).includes(q));
+  byId('library-count').textContent=entries.length+(entries.length===1?' document':' documents');
+  byId('library-documents').replaceChildren(documentsPanel(entries));
+}
+byId('library-search').addEventListener('input',renderLibrary);
+byId('library-format').addEventListener('change',renderLibrary);
+
 function renderIdea(idea) {
   const view = byId('idea-view');
   const back = link('#catalogue', 'Retour au catalogue', 'back-link');
@@ -319,6 +352,7 @@ function renderIdea(idea) {
     results.append(references);
     view.append(results);
   }
+  view.append(documentsPanel(publications.filter(d=>d.ideaId===idea.id)));
   renderPerspective(idea);
 }
 
@@ -341,17 +375,18 @@ function dossier(idea) {
   return ['# ' + idea.title, profiles[selectedProfile].file, stage, idea.summary, content, ...review, '## Sources', sourceText(idea), sources].join('\n\n');
 }
 
-const views = { home: byId('home-view'), idea: byId('idea-view'), atelier: byId('atelier-view'), methode: byId('methode-view') };
+const views = { home: byId('home-view'), idea: byId('idea-view'), atelier: byId('atelier-view'), methode: byId('methode-view'), bibliotheque: byId('library-view') };
 function route(moveFocus = true) {
   const hash = location.hash.slice(1);
   const ideaId = hash.startsWith('idee/') ? hash.slice(5) : '';
-  currentRoute = ideaId ? 'idea' : hash === 'atelier' || hash === 'methode' ? hash : 'home';
+  currentRoute = ideaId ? 'idea' : ['atelier','methode','bibliotheque'].includes(hash) ? hash : 'home';
   for (const [key, view] of Object.entries(views)) view.hidden = key !== currentRoute;
   for (const item of document.querySelectorAll('nav a')) {
     const current = item.hash === (currentRoute === 'home' || currentRoute === 'idea' ? '#catalogue' : '#' + currentRoute);
     if (current) item.setAttribute('aria-current', 'page');
     else item.removeAttribute('aria-current');
   }
+  if(currentRoute==='bibliotheque') renderLibrary();
   activeIdea = ideaId ? ideas.find(idea => idea.id === ideaId) : null;
   if (activeIdea) renderIdea(activeIdea);
   else if (ideaId) {
@@ -408,11 +443,17 @@ byId('atelier-download').addEventListener('click', () => {
 });
 
 updateFavoriteBar();
-if (location.hash === '#atelier' || location.hash === '#methode') route(false);
+if (['#atelier','#methode','#bibliotheque'].includes(location.hash)) route(false);
 try {
   const response = await fetch('data/catalogue.json', { cache: 'no-store' });
   if (!response.ok) throw new Error('Catalogue indisponible');
   ideas = await response.json();
+  try {
+    const docs = await fetch('data/publications.json',{cache:'no-store'});
+    if(!docs.ok) throw new Error('Bibliothèque indisponible');
+    publications = publicDocuments(await docs.json(),ideas);
+  } catch { publicationError=true; publications=[]; }
+  renderLibrary();
   const validIds = new Set(ideas.map(idea => idea.id));
   for (const id of favorites) if (!validIds.has(id)) favorites.delete(id);
   storage('favoris', [...favorites]);

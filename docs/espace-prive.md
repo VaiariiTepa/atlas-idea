@@ -1,6 +1,6 @@
 # Installation du dépôt privé Agent Native
 
-Statut : à créer par le propriétaire ou un agent disposant du droit de création de dépôt. Nom proposé : atlas-idea-workspace. Ne jamais utiliser une branche d'un dépôt public pour des données privées. Vérifier visibilité PRIVATE avant tout transfert. Créer le dépôt vide (sans import d'anciennes idées) puis y ajouter uniquement les modèles et instructions nécessaires. Enregistrer le SHA du référentiel public autorisé.
+Statut : atelier privé créé et initialisé. Le référentiel de production y est épinglé par SHA. Ne jamais utiliser une branche d'un dépôt public pour des données privées. Vérifier visibilité PRIVATE avant tout transfert. Le pilote et la publication demeurent interdits sans accords distincts.
 
 Structure proposée :
 - AGENTS.md (lecture du référentiel public versionné, autorisations et règles de confidentialité)

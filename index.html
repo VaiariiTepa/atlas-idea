@@ -16,7 +16,7 @@
     <div class="frame header-inner">
       <a class="brand" href="#" aria-label="Atlas des idées, accueil"><span class="brand-mark" aria-hidden="true">✦</span><span>Atlas des idées<small>IDÉE-LAB</small></span></a>
       <nav aria-label="Navigation principale">
-        <a href="#catalogue">Catalogue</a><a href="#atelier">Atelier</a><a href="#methode">Méthode</a>
+        <a href="#catalogue">Catalogue</a><a href="#bibliotheque">Bibliothèque</a><a href="#atelier">Atelier</a><a href="#methode">Méthode</a>
       </nav>
       <div class="header-actions">
         <button id="theme-button" class="icon-button" type="button" aria-label="Activer le thème sombre"></button>
@@ -83,6 +83,17 @@
       </section>
     </section>
 
+    <section id="library-view" class="inside" hidden aria-labelledby="library-title">
+      <a href="#catalogue" class="back-link">Retour au catalogue</a>
+      <header class="inside-header"><p class="overline">Bibliothèque documentaire</p><h1 id="library-title" tabindex="-1">Les dossiers de l’Atlas.</h1><p>Documents, études, modèles financiers et démonstrateurs approuvés. Les brouillons de production restent privés.</p></header>
+      <section class="data-panel library-controls" aria-label="Filtrer les documents">
+        <label for="library-search">Rechercher un document<input id="library-search" type="search" placeholder="Titre ou catégorie"></label>
+        <label for="library-format">Format<select id="library-format"><option value="">Tous les formats</option><option value="pdf">PDF</option><option value="xlsx">Excel</option><option value="pptx">PowerPoint</option><option value="svg">SVG</option><option value="png">PNG</option><option value="json">JSON</option><option value="csv">CSV</option><option value="zip">ZIP</option><option value="md">Markdown</option><option value="docx">Word</option></select></label>
+      </section>
+      <p class="result-bar" id="library-count" role="status">0 documents</p>
+      <div id="library-documents"><p class="message">Aucun document approuvé disponible.</p></div>
+    </section>
+
     <section id="methode-view" class="inside" hidden>
       <a href="#catalogue" class="back-link">Retour au catalogue</a>
       <header class="inside-header"><p class="overline">Méthode IDÉE-LAB</p><h1 tabindex="-1">De l’idée à l’essai.</h1><p>Un besoin documenté, plusieurs réponses possibles, puis des décisions guidées par ce que l’on apprend sur le terrain.</p></header>
@@ -100,7 +111,7 @@
         <div><dt>Pilote en cours</dt><dd>Un essai local lancé, avec un porteur et un protocole de mesure.</dd></div>
         <div><dt>Résultats mesurés</dt><dd>Des observations de terrain publiées avec leur méthode et leurs limites.</dd></div>
       </dl>
-      <p>Les références documentaires servent à vérifier les affirmations.</p>
+      <p>Les références documentaires servent à vérifier les affirmations. La qualité documentaire et la maturité de terrain sont distinctes : une idée bien étudiée n’est pas nécessairement validée sur le terrain.</p>
       <a class="button button-outline" href="docs/protocole.md" download>Télécharger le protocole complet</a></article>
     </section>
     <noscript><p class="message">Activez JavaScript pour consulter le catalogue et utiliser l’atelier.</p></noscript>
