@@ -22,3 +22,6 @@ Séparation hors dépôt, contrat versionné, maturité distincte de l'autorisat
 
 ## Phases 2–3 — recherche et germination
 Validateurs métier ajoutés. Tests Node 22 exécutés sur les trois modules sources correspondants: 6/6 réussis (sources synthétiques, preuves manquantes, URL dupliquées, normalisation, dates et liens inverses, alternatives/relations). Empreintes Git attendues : ab303a68470a92f8df4393eb0bcda08fd9e6ec4b, a12fe14e3d1b25caf1c2c3c7c43b967163623836, b18fd269ea076d516b36f2a07643c8a6976a6ee8. Contrôle structurel seulement; recherche réelle, capture réseau et vérification sémantique restent à réaliser après autorisation ou installation de l'outillage. Aucune idée ni source réelle ajoutée.
+
+## Phase 4 — études
+Noyau de calcul XPF et contrôles d'études/risques/essai ajoutés. 7/7 assertions arithmétiques et négatives exécutées sur les fonctions JavaScript avant sérialisation. Tests Node ajoutés mais non exécutés sur le dépôt complet. Modèle financier avancé, expertise locale et validation sémantique encore ouverts. Phase partielle.
